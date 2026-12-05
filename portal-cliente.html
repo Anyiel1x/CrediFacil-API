@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portal - CrediFácil Financiera</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100" data-roles="cliente">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-credifacil shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="portal-cliente.html">
+                <img alt="Logo CrediFácil" src="img/logo.png" class="logo-navbar">
+                <span>CrediFácil · Portal Cliente</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuCliente" aria-controls="menuCliente" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuCliente">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold" aria-current="page" href="portal-cliente.html">📄 Mi Estado de Cuenta</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 text-white">
+                    <span class="mb-0"><strong id="nombreUsuario">Cliente</strong></span>
+                    <span id="rolUsuario" class="badge badge-rol-cliente">Cliente</span>
+                    <button type="button" id="btnCerrarSesion" class="btn btn-danger btn-sm ms-lg-2">
+                        🚪 Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+        <!-- Encabezado y datos desde API -->
+        <section class="card card-credifacil mb-4">
+            <div class="card-body">
+                <h1 class="h3 titulo-seccion mb-1" id="saludoCliente">Mi Estado de Cuenta</h1>
+                <p class="text-muted small mb-2">Acceso exclusivo de consulta para clientes: revisa tu saldo pendiente, historial de abonos y simula nuevos créditos.</p>
+                <div class="small text-secondary" id="datosPerfilApi">Cargando datos de perfil...</div>
+            </div>
+        </section>
+
+        <!-- Tarjetas de resumen financiero del cliente -->
+        <section class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+                <article class="card card-credifacil stat-card h-100">
+                    <div class="card-body">
+                        <p class="text-muted small mb-1">Total Contratado</p>
+                        <p class="h2 fw-bold text-primary mb-0" id="cliTotalContratado">$0.00</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <article class="card card-credifacil stat-card stat-verde h-100">
+                    <div class="card-body">
+                        <p class="text-muted small mb-1">Total Abonado</p>
+                        <p class="h2 fw-bold text-success mb-0" id="cliTotalAbonado">$0.00</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <article class="card card-credifacil stat-card stat-ambar h-100">
+                    <div class="card-body">
+                        <p class="text-muted small mb-1">Saldo Pendiente</p>
+                        <p class="h2 fw-bold text-danger mb-0" id="cliSaldoPendiente">$0.00</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Barra de progreso de pago -->
+        <section class="card card-credifacil mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold small">Avance de liquidación</span>
+                    <span class="badge bg-success" id="textoProgresoPago">0% pagado</span>
+                </div>
+                <div class="progress progreso-prestamo">
+                    <div id="barraProgresoPago" class="progress-bar bg-success" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mis préstamos -->
+        <section class="card card-credifacil mb-4">
+            <div class="card-header bg-white py-3">
+                <h2 class="h5 mb-0 titulo-seccion">Mis Préstamos</h2>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Fecha</th>
+                                <th>Total a Pagar</th>
+                                <th>Cuota Semanal</th>
+                                <th>Saldo Pendiente</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMisPrestamos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historial de pagos y Simulador -->
+        <div class="row g-4">
+            <div class="col-12 col-lg-7">
+                <section class="card card-credifacil h-100">
+                    <div class="card-header bg-white py-3">
+                        <h2 class="h5 mb-0 titulo-seccion">Historial de Abonos</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Recibo</th>
+                                        <th>Préstamo</th>
+                                        <th>Fecha</th>
+                                        <th>Abono</th>
+                                        <th>Concepto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaMisPagos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <section class="card card-credifacil h-100">
+                    <div class="card-header bg-white py-3">
+                        <h2 class="h5 mb-0 titulo-seccion">Simulador de Nuevo Préstamo</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="simMonto" class="form-label fw-semibold">Monto deseado (MXN)</label>
+                            <input type="number" id="simMonto" class="form-control" min="500" step="500" value="10000">
+                        </div>
+                        <div class="mb-3">
+                            <label for="simSemanas" class="form-label fw-semibold">Plazo en semanas</label>
+                            <select id="simSemanas" class="form-select">
+                                <option value="8">8 semanas</option>
+                                <option value="12" selected>12 semanas</option>
+                                <option value="16">16 semanas</option>
+                                <option value="24">24 semanas</option>
+                            </select>
+                        </div>
+                        <div class="p-3 bg-light rounded border" id="simResultado"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white text-center text-muted py-3 border-top mt-auto">
+        <p class="mb-0 small">© 2026 CrediFácil Financiera | Portal de Consulta para Clientes</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/portal-cliente.js"></script>
+</body>
+</html>

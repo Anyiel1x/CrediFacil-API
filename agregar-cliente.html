@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Cliente - CrediFácil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100" data-roles="admin,promotor">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-credifacil shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="dashboard.html">
+                <img alt="Logo CrediFácil" src="img/logo.png" class="logo-navbar">
+                <span>CrediFácil Financiera</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuCrediFacil" aria-controls="menuCrediFacil" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuCrediFacil">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">📊 Panel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="clientes.html">👤 Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prestamos.html">💰 Préstamos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold" aria-current="page" href="agregar-cliente.html">➕ Alta Cliente</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 text-white">
+                    <span class="mb-0"><strong id="nombreUsuario">Usuario</strong></span>
+                    <span id="rolUsuario" class="badge badge-rol-promotor">Rol</span>
+                    <button type="button" id="btnCerrarSesion" class="btn btn-danger btn-sm ms-lg-2">
+                        🚪 Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="h3 titulo-seccion mb-1">Alta de Cliente Local</h1>
+                <p class="text-muted small mb-0">Los clientes registrados aquí se guardan en <code>localStorage</code> y se muestran integrados en el catálogo.</p>
+            </div>
+            <a href="clientes.html" class="btn btn-outline-secondary btn-sm">&larr; Volver a Clientes</a>
+        </div>
+
+        <div id="alertaAgregarCliente"></div>
+
+        <section class="card card-credifacil mb-4">
+            <div class="card-body">
+                <form id="formAgregarCliente" class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="nombreCliente" class="form-label fw-semibold">Nombre(s) *</label>
+                        <input type="text" id="nombreCliente" class="form-control" placeholder="Ej. Carlos" required>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="apellidoCliente" class="form-label fw-semibold">Apellidos *</label>
+                        <input type="text" id="apellidoCliente" class="form-control" placeholder="Ej. Ramírez Pérez" required>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="correoCliente" class="form-label fw-semibold">Correo Electrónico *</label>
+                        <input type="email" id="correoCliente" class="form-control" placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="telefonoCliente" class="form-label fw-semibold">Teléfono *</label>
+                        <input type="tel" id="telefonoCliente" class="form-control" placeholder="477 123 4567" required>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="ciudadCliente" class="form-label fw-semibold">Ciudad</label>
+                        <input type="text" id="ciudadCliente" class="form-control" placeholder="Ej. León, Guanajuato">
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="empresaCliente" class="form-label fw-semibold">Empresa / Ocupación</label>
+                        <input type="text" id="empresaCliente" class="form-control" placeholder="Ej. Comercio propio">
+                    </div>
+
+                    <div class="col-12 d-flex justify-content-end gap-2">
+                        <a href="clientes.html" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-credifacil">Guardar Cliente</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="card card-credifacil">
+            <div class="card-header bg-white py-3">
+                <h2 class="h5 mb-0 titulo-seccion">Clientes Guardados Localmente (localStorage)</h2>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre Completo</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Ciudad / Empresa</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoClientesLocales"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white text-center text-muted py-3 border-top mt-auto">
+        <p class="mb-0 small">© 2026 CrediFácil Financiera | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+</body>
+</html>

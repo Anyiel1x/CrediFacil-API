@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos - CrediFácil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100" data-roles="admin,promotor">
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-credifacil shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="dashboard.html">
+                <img alt="Logo CrediFácil" src="img/logo.png" class="logo-navbar">
+                <span>CrediFácil Financiera</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuCrediFacil" aria-controls="menuCrediFacil" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuCrediFacil">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">📊 Panel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="clientes.html">👤 Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold" aria-current="page" href="prestamos.html">💰 Préstamos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="agregar-cliente.html">➕ Alta Cliente</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 text-white">
+                    <span class="mb-0"><strong id="nombreUsuario">Usuario</strong></span>
+                    <span id="rolUsuario" class="badge badge-rol-promotor">Rol</span>
+                    <button type="button" id="btnCerrarSesion" class="btn btn-danger btn-sm ms-lg-2">
+                        🚪 Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h1 class="h3 titulo-seccion mb-0">Gestión de Préstamos y Cobranza</h1>
+            <span class="text-muted small">Total mostrados: <strong id="totalPrestamosMostrados">0</strong></span>
+        </div>
+
+        <div id="avisoRolPrestamos" class="alert alert-info py-2 small mb-4" role="status"></div>
+        <div id="alertaPrestamos"></div>
+
+        <!-- Formulario para registrar nuevo préstamo -->
+        <section class="card card-credifacil mb-4">
+            <div class="card-header bg-white py-3">
+                <h2 class="h5 mb-0 titulo-seccion">Registrar Nuevo Préstamo</h2>
+            </div>
+            <div class="card-body">
+                <form id="formPrestamo" class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label for="clientePrestamo" class="form-label fw-semibold">Cliente</label>
+                        <input type="text" id="clientePrestamo" class="form-control" list="listaSugerenciasClientes" placeholder="Nombre del cliente" required>
+                        <datalist id="listaSugerenciasClientes"></datalist>
+                    </div>
+
+                    <div class="col-12 col-sm-4 col-md-3">
+                        <label for="montoPrestamo" class="form-label fw-semibold">Monto (MXN)</label>
+                        <input type="number" id="montoPrestamo" class="form-control" min="500" step="100" placeholder="Ej. 10000" required>
+                    </div>
+
+                    <div class="col-6 col-sm-4 col-md-2">
+                        <label for="semanasPrestamo" class="form-label fw-semibold">Semanas</label>
+                        <select id="semanasPrestamo" class="form-select" required>
+                            <option value="8">8 semanas</option>
+                            <option value="12" selected>12 semanas</option>
+                            <option value="16">16 semanas</option>
+                            <option value="24">24 semanas</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6 col-sm-4 col-md-3">
+                        <label for="interesPrestamo" class="form-label fw-semibold">Interés (%)</label>
+                        <input type="number" id="interesPrestamo" class="form-control" min="0" max="100" value="10" required>
+                    </div>
+
+                    <div class="col-12 d-flex justify-content-end">
+                        <button type="submit" class="btn btn-credifacil">Guardar Préstamo</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Buscador y filtros -->
+        <section class="card card-credifacil mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="buscadorPrestamos" class="form-label text-muted small mb-1">Buscar por cliente o folio</label>
+                        <input type="text" id="buscadorPrestamos" class="form-control" placeholder="Escribe un nombre o folio (ej. PR-1001)...">
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label for="filtroEstado" class="form-label text-muted small mb-1">Filtrar por estado</label>
+                        <select id="filtroEstado" class="form-select">
+                            <option value="Todos">Todos</option>
+                            <option value="Activo">Activos</option>
+                            <option value="Pagado">Pagados</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de préstamos -->
+        <section class="card card-credifacil">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Cliente</th>
+                                <th>Monto</th>
+                                <th>Plazo</th>
+                                <th>Total a Pagar</th>
+                                <th>Saldo Pendiente</th>
+                                <th>Pago Semanal</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTablaPrestamos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para registrar abono semanal -->
+    <div class="modal fade" id="modalRegistrarPago" tabindex="-1" aria-labelledby="tituloModalPago" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tituloModalPago">Registrar Abono Semanal</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="formRegistrarPago">
+                    <div class="modal-body">
+                        <input type="hidden" id="pagoPrestamoId">
+                        <p class="small text-muted mb-3" id="infoPrestamoPago"></p>
+                        <div class="mb-3">
+                            <label for="montoAbono" class="form-label fw-semibold">Monto del abono (MXN)</label>
+                            <input type="number" id="montoAbono" class="form-control" min="1" step="0.01" required>
+                        </div>
+                        <div class="mb-0">
+                            <label for="notaAbono" class="form-label fw-semibold">Concepto / Nota</label>
+                            <input type="text" id="notaAbono" class="form-control" placeholder="Ej. Abono semanal #3">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-credifacil btn-sm">Confirmar Abono</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white text-center text-muted py-3 border-top mt-auto">
+        <p class="mb-0 small">© 2026 CrediFácil Financiera | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+</body>
+</html>
