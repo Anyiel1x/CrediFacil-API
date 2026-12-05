@@ -27,6 +27,14 @@ Proyecto final colaborativo para la materia **Aplicaciones Web** (Universidad Te
 * JavaScript ES6 (`fetch`, manipulación del DOM, `sessionStorage`, `localStorage`)
 * GitHub Pages
 
+##Mapa de navegacion
+index.html (Login - sessionStorage)
+ ├── [Rol: admin / promotor] ──► dashboard.html (KPIs API + localStorage)
+ │                                 ├── clientes.html (API DummyJSON + filtro + modal)
+ │                                 │     └── agregar-cliente.html (Alta en localStorage)
+ │                                 └── prestamos.html (CRUD préstamos + abonos por rol)
+ └── [Rol: cliente] ───────────► portal-cliente.html (Saldo, historial y simulador)
+
 ## Estructura del Proyecto
 ```text
 CrediFacil_API_Final_v2/
