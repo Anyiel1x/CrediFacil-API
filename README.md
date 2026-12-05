@@ -3,10 +3,10 @@
 Proyecto final colaborativo para la materia **Aplicaciones Web** (Universidad Tecnológica de León). Evolución del sistema **CrediFácil** incorporando **Bootstrap 5.3**, manipulación del **DOM**, gestión de sesiones con **`sessionStorage`**, persistencia con **`localStorage`**, control de acceso por **3 roles** y consumo de una **API REST en formato JSON**.
 
 ## Integrantes
-* **López Guzmán Angel Gabriel** — Integración, Dashboard, estilos CSS, autenticación por roles, módulo de préstamos/abonos, portal de cliente y despliegue en GitHub Pages.
-* **Villalobos Castillo Leonardo Adair** — Módulo de consulta de clientes y consumo de API JSON (`clientes.html` y `js/api.js`).
-* **De Los Santos Vivanco Abril**
-* **Vergara Pineda Jael**
+* **López Guzmán Angel Gabriel** — Coordinación del repositorio, integración general, Dashboard (`dashboard.html`), estilos institucionales (`css/styles.css`), portal de cliente (`portal-cliente.html`) y despliegue en GitHub Pages.
+* **Villalobos Castillo Leonardo Adair** — Módulo de catálogo de clientes, filtro dinámico en el DOM y consumo de la API JSON DummyJSON (`clientes.html` y `js/api.js`).
+* **De Los Santos Vivanco Abril** — Propuesta de control de acceso por roles, estructura de inicio de sesión (`index.html`, `js/auth.js`) y validación funcional.
+* **Vergara Pineda Jael** — Definición de flujos para gestión de préstamos y alta de clientes (`prestamos.html`, `agregar-cliente.html`, `js/storage.js`) y pruebas de interfaz.
 
 ## API JSON Utilizada
 * **Nombre:** DummyJSON Users API
