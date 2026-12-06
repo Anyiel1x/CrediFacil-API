@@ -1,3 +1,6 @@
+/**
+ * Módulo de Persistencia Local — Operaciones CRUD en localStorage (prestamosCrediFacil, pagosCrediFacil y clientesCrediFacil) con permisos por rol.
+ */
 // Persistencia local en localStorage: préstamos, abonos y clientes locales
 const CLAVE_PRESTAMOS = "prestamosCrediFacil";
 const CLAVE_CLIENTES = "clientesCrediFacil";
