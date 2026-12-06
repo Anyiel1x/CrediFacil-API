@@ -1,3 +1,6 @@
+/**
+ * Módulo de Consumo de API REST JSON — Consulta fetch() a https://dummyjson.com/users, integración localStorage y filtro DOM en tiempo real.
+ */
 const URL_API_CLIENTES = "https://dummyjson.com/users";
 let catalogoCompleto = [];
 
